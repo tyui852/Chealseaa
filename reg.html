@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тіркелу</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #a8bece;
+            color: rgb(255, 255, 255);
+        }
+        .box {
+            background: #1f2747;
+            padding: 25px;
+            border-radius: 15px;
+            width: 320px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background: #38ada9;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #079992;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Тіркелу</h2>
+    
+    <input type="text" id="name" placeholder="Атыңызды жазыңыз">
+    <input type="email" id="email" placeholder="Email жазыңыз">
+
+    <button onclick="register()">Тіркелу</button>
+</div>
+
+<script>
+    function register() {
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+
+        if (name === "" || email === "") {
+            alert("Барлық өрісті толтырыңыз!");
+            return;
+        }
+
+        localStorage.setItem("user", JSON.stringify({ name, email }));
+
+        window.location.href = "b.html";
+    }
+</script>
+
+</body>
+</html>
